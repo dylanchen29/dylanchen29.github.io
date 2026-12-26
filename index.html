@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" data-tone="mineral">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Xudong Chen — Machine Learning &amp; Bayesian Optimization</title>
+<meta name="description" content="Xudong Chen, PhD candidate at Nagoya University. Research in machine learning, Bayesian optimization and statistics for scientific experiments.">
+<link rel="icon" href="xc.svg" type="image/svg+xml">
+<link rel="preload" href="Manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="DMSans.ttf" as="font" type="font/ttf" crossorigin>
+<script>
+(function(){
+  try{
+    const linked=new URLSearchParams(location.search).get('tone');
+    const preference=linked || localStorage.getItem('xc-tone');
+    document.documentElement.dataset.tone=preference==='ink'?'ink':'mineral';
+  }catch(e){}
+})();
+</script>
+<link rel="stylesheet" href="style.css">
+<script defer src="main.js"></script>
+</head>
+<body id="top" tabindex="-1">
+<svg aria-hidden="true" class="library" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></symbol>
+</svg>
+<a href="#main" class="skip">Skip to content</a>
+<header>
+ <div class="wrap header-inner">
+  <a class="brand" href="#top" aria-label="Xudong Chen, home">Xudong Chen</a>
+  <button class="menu" aria-label="Open navigation" aria-controls="mainmenu" aria-expanded="false"><i></i><i></i></button>
+  <nav id="mainmenu" aria-label="Main">
+    <a href="#research">Research</a><a href="#publications">Publications</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
+  <button type="button" class="theme-switch" aria-label="Switch to dark mode" title="Switch to dark mode">
+    <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 13.5A9 9 0 0 1 10.5 3.2a9 9 0 1 0 10.3 10.3Z"/></svg>
+    <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.1"/><path d="M12 1.8v2.4m0 15.6v2.4M1.8 12h2.4m15.6 0h2.4M4.8 4.8l1.7 1.7m11 11 1.7 1.7m0-14.4-1.7 1.7m-11 11-1.7 1.7"/></svg>
+  </button>
+ </div>
+</header>
+<div class="wrap">
+<main id="main">
+ <div class="overview">
+  <section class="profile" aria-labelledby="name">
+    <img class="portrait" src="xudong-chen.webp" width="400" height="400" fetchpriority="high" alt="Xudong Chen">
+    <h1 id="name">Xudong Chen</h1>
+    <p class="role">PhD candidate</p>
+    <p class="institution"><a href="https://www.mlds.mae.nagoya-u.ac.jp/members.en.html" target="_blank" rel="noopener">Nagoya University</a></p>
+    <div class="social" role="group" aria-label="Contact links">
+      <a href="mailto:dcdylanchen@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/xudong-chen-b4723b191/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+  <div class="intro">
+    <section class="bio-overview" aria-labelledby="biography-title">
+      <h2 id="biography-title">Biography</h2>
+      <p>I’m a PhD candidate working with Professor Ichiro Takeuchi in the <a href="https://www.mlds.mae.nagoya-u.ac.jp/index.en.html" target="_blank" rel="noopener">Machine Learning &amp; Data Science Laboratory</a> at Nagoya University. I also work with the Data-Driven Experimental Design Team at <a href="https://www.riken.jp/en/research/labs/aip/domain/datadrive_exp_des/index.html" target="_blank" rel="noopener">RIKEN AIP</a>.</p>
+      <p>My research focuses on decision-making under uncertainty.</p>
+      <div class="fields"><span class="ml-long">Machine Learning</span><span class="ml-short" aria-label="Machine Learning">ML</span><i></i><span>Bayesian Optimization</span><i></i><span>Statistics</span></div>
+    </section>
+  <section class="block" id="research" aria-labelledby="research-title">
+    <h2 id="research-title">Research</h2>
+    <div class="studies">
+      <details>
+        <summary>
+          <span class="thumb"><svg id="trajectory" aria-hidden="true" viewBox="0 0 144 92"></svg></span>
+          <span class="study-label"><span class="subhead">Early stopping in Bayesian optimization</span><span class="subline">How much can we learn before an experiment finishes?</span></span>
+          <span class="plus" aria-hidden="true"></span>
+        </summary>
+        <div class="long">
+          <p>A root growth experiment takes ten days. By day five, a time-lapse camera has already recorded hundreds of images. I use those early observations to estimate final root length and the uncertainty around it.</p>
+          <p>When a trial ends early, its final measurement is missing. I study how a Gaussian process can use the forecast while giving less weight to uncertain predictions. I compare strategies by how many days of experimental capacity they use to find a good formulation.</p>
+          <span class="meta">First-author manuscript in preparation</span>
+        </div>
+      </details>
+      <details>
+        <summary>
+          <span class="thumb"><svg id="terrain" aria-hidden="true" viewBox="0 0 144 92"></svg></span>
+          <span class="study-label"><span class="subhead">Nutrient ratios and root growth</span><span class="subline">Which combinations are worth testing next?</span></span>
+          <span class="plus" aria-hidden="true"></span>
+        </summary>
+        <div class="long">
+          <p>In a collaboration between Nagoya University and the University of Tokyo, we study how nutrient balance affects root growth in <em>Arabidopsis</em>. Our work began with four ions and expanded to six.</p>
+          <p>I used a Gaussian process and expected improvement to select four formulations per round. Across eight rounds, we explored 32 formulations. I also built the step that turns proposed ratios into recipes for robotic dispensing.</p>
+          <span class="meta">Collaborative manuscripts in preparation</span>
+        </div>
+      </details>
+    </div>
+  </section>
+  </div>
+ </div>
+  <section class="block" id="publications" aria-labelledby="pub-title">
+    <h2 id="pub-title">Publications</h2>
+    <div class="papers">
+      <article>
+        <time>2025</time>
+        <div><h3><a href="https://jglobal.jst.go.jp/en/detail?JGLOBAL_ID=202602253343204174" target="_blank" rel="noopener">Efficient search for culture media that promote root elongation using Bayesian optimization</a></h3>
+        <p>Y. Ukai, <strong>X. Chen</strong>, C. Wang, H. Hanada, K. Mori, I. Takeuchi and Y. Sato</p>
+        <p class="venue">89th Annual Meeting of the Botanical Society of Japan · Abstract in Japanese</p></div>
+      </article>
+      <article>
+        <time>2022</time>
+        <div><h3><a href="https://dblp.uni-trier.de/rec/conf/caibda/ChenS22.html" target="_blank" rel="noopener">Movie Recommendation System based on DeepFM</a></h3>
+        <p><strong>X. Chen</strong> and W. Su</p>
+        <p class="venue">CAIBDA · Conference paper · pp. 1–6</p></div>
+      </article>
+      <article>
+        <time>2021</time>
+        <div><h3><a href="https://www.proceedings.com/content/062/062903webtoc.pdf#page=4" target="_blank" rel="noopener">Distributed Multi-Robot Multi-Target Search in Known Environments</a></h3>
+        <p><strong>X. Chen</strong>, P. Qi and Z. Yang</p>
+        <p class="venue">MLBDBI · Conference paper · pp. 90–95</p></div>
+      </article>
+    </div>
+  </section>
+  <section class="block" id="about" aria-labelledby="bio-title">
+    <h2 id="bio-title">About</h2>
+    <div class="bio">
+      <p>I’m Xudong. I also go by Dylan. I’m based in Nagoya, Japan.</p>
+      <p>One question I keep coming back to is how a model should learn from an experiment that ends early. The decision to stop tells us something, even when we never see the final result.</p>
+      <dl>
+        <div><dt>Nagoya University</dt><dd>PhD in Mechanical Systems Engineering, in progress</dd></div>
+        <div><dt>Monash University</dt><dd>Master of Information Technology</dd></div>
+        <div><dt>Nanjing University of Posts and Telecommunications</dt><dd>BEng in Electronic Science and Technology</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="block" id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact</h2>
+    <div class="contact-body"><div class="contact-email"><a href="mailto:dcdylanchen@gmail.com">dcdylanchen@gmail.com</a>
+      <button type="button" id="copy" aria-label="Copy email address"><svg class="ico" aria-hidden="true"><use href="#copy-icon"/></svg><span role="status"></span></button>
+    </div>
+    <p>For research questions, collaborations or a conversation about Bayesian optimization.</p></div>
+  </section>
+</main>
+<footer>
+  <span>© Xudong Chen</span>
+  <a href="#top">Back to top</a>
+</footer>
+</div>
+</body>
+</html>

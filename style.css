@@ -1,0 +1,206 @@
+@font-face{font-family:DM;src:url(DMSans.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Manrope;src:url(Manrope.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Mono;src:url(DMMono.ttf) format("truetype");font-display:swap}
+:root{
+ --base:#fff;--ink:#212725;--body:#333936;--subtle:#606964;--accent:#196f3d;--edge:#dfe5e0;--wash:#f0f6f2;
+ --artB:#2e7452;
+ --display:Manrope,Arial,sans-serif;--kern:-.045em;--name:clamp(1.95rem,2.5vw,2.45rem);
+ --measure:min(88%,1190px);--sx:clamp(2.4rem,4vw,4.8rem);
+ font-family:DM,Arial,sans-serif;color:var(--ink);background:var(--base);color-scheme:light;
+ scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + 1.25rem);--header:4.65rem;font-synthesis:none;
+}
+:root[data-tone=ink]{
+ --base:#24221f;--ink:#f4efe5;--body:#d8d1c5;--subtle:#bbb2a7;--accent:#e1b58d;--edge:#48433e;--wash:#322f2b;
+ --artB:#d5b48e;color-scheme:dark;
+}
+*{box-sizing:border-box}
+body,p,h1,h2,h3,dl,dd{margin:0}
+:root.changing-theme *,:root.changing-theme *::before,:root.changing-theme *::after{transition:none!important}
+body{font-size:1rem;-webkit-font-smoothing:antialiased}
+::selection{background:var(--ink);color:var(--base)}
+.library{height:0;width:0;position:absolute;overflow:hidden}
+.ico{display:block;width:1.18em;height:1.18em;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+a,button{color:inherit;cursor:pointer;touch-action:manipulation}
+a{text-decoration:none}
+button{font:inherit;padding:0;border:0;background:none}
+a:hover,button:hover,summary:hover .subhead{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.skip{position:absolute;left:-1000px;top:.8rem;background:var(--ink);padding:.6rem;color:var(--base);z-index:8}
+.skip:focus{left:1rem}
+.wrap{width:var(--measure);margin:auto}
+
+/* The name and section links remain available throughout the page. */
+header{position:sticky;top:0;z-index:4;background:var(--base);border-bottom:1px solid var(--edge)}
+body:focus{outline:none}
+.header-inner,nav,.social,.social a,.fields,footer,.contact-email{display:flex;align-items:center}
+.header-inner{height:var(--header);position:relative;justify-content:space-between;gap:1.5rem}
+.brand{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;font:400 1.4rem/1.2 var(--display);letter-spacing:-.025em;word-spacing:.08em;-webkit-text-stroke:.034em;transition:color .2s}
+nav{margin-left:auto;gap:clamp(1.55rem,2.65vw,2.65rem);font-size:1rem;letter-spacing:-.018em}
+nav a,footer a{position:relative;padding:.7rem 0}
+nav a:after,footer a:after{content:'';position:absolute;left:0;right:0;bottom:.33rem;height:1px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .2s}
+nav a:hover:after,nav a[aria-current]:after,footer a:hover:after{transform:scaleX(1)}
+nav a[aria-current]{color:var(--accent);-webkit-text-stroke:.023em}
+.menu{display:none}
+.theme-switch{
+ display:grid;place-items:center;position:relative;flex:0 0 44px;height:44px;
+ margin-right:-5px;border-radius:50%;color:var(--body)
+}
+.theme-switch::before{
+ content:"";position:absolute;inset:4px;border:1px solid var(--edge);border-radius:50%;
+ transition:background-color .18s,border-color .18s
+}
+.theme-switch:is(:hover,:focus-visible)::before{background:var(--wash);border-color:var(--accent)}
+.theme-switch svg{position:relative;width:1.14rem;height:1.14rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.theme-switch .sun,[data-tone=ink] .theme-switch .moon{display:none}
+[data-tone=ink] .theme-switch .sun{display:block}
+
+/* Profile, biography and research share one compact introduction. */
+.overview{display:grid;grid-template-columns:29% minmax(0,1fr);gap:6%;align-items:start;padding:clamp(2.8rem,5vw,5rem) 0}
+.profile{text-align:center;min-width:0;padding-top:.75rem}
+.portrait{display:block;width:min(89%,16.25rem);height:auto;margin:0 auto;aspect-ratio:1;object-fit:cover;border-radius:50%;background:var(--wash)}
+.meta,time{font-family:Mono,monospace;color:var(--subtle);font-size:.82rem;font-weight:400;line-height:1.45}
+h1,h2{font-family:var(--display);font-weight:400;letter-spacing:var(--kern);line-height:1.14}
+h1{font-size:var(--name);margin:1.5rem 0 .58rem}
+h2{font-size:clamp(2rem,2.85vw,2.7rem)}
+p{color:var(--body);line-height:1.66}
+.profile p{font-size:1.075rem;line-height:1.55}
+.role{color:var(--subtle)}
+.institution{margin-top:.16rem}
+p a{color:var(--accent)}
+p a,.papers h3 a,.contact-email a{text-decoration-line:underline;text-underline-offset:.19em;text-decoration-color:transparent;text-decoration-thickness:1px;transition:text-decoration-color .2s}
+p a:hover,.papers h3 a:hover,.contact-email a:hover{text-decoration-color:var(--accent)}
+.social{justify-content:center;flex-wrap:wrap;gap:.6rem;margin-top:1.3rem}
+.social a{
+  justify-content:center;min-width:3.5rem;min-height:44px;padding:.375rem .96rem;
+  font-size:1rem;line-height:1.5;letter-spacing:-.012em;color:var(--subtle);
+  border:1px solid var(--edge);border-radius:2rem;background:var(--base);
+  transition-property:transform,background-color,color,border-color,box-shadow;
+  transition-duration:.25s;transition-timing-function:cubic-bezier(.4,0,.2,1)
+}
+.social a:is(:hover,:focus-visible){
+  color:var(--accent);background:var(--wash);
+  background:color-mix(in srgb,var(--accent) 8%,var(--base));border-color:var(--accent);
+  transform:translateY(-1px);box-shadow:0 1px 2px rgb(0 0 0/.04)
+}
+.social a:active{transform:translateY(0);box-shadow:none}
+.bio-overview p{font-size:clamp(1.045rem,1.35vw,1.17rem);letter-spacing:-.01em;margin-top:1rem;max-width:65ch}
+.fields{font-size:1rem;gap:.67em;letter-spacing:-.011em;color:var(--accent);line-height:1.5;flex-wrap:wrap;margin-top:1.05rem}
+.ml-short{display:none}
+.fields i{width:.18em;height:.18em;border-radius:50%;background:currentColor;flex:none}
+.block{border-top:1px solid var(--edge);display:grid;grid-template-columns:35% minmax(0,1fr);align-items:start;padding:var(--sx) 0}
+#research{display:block;margin-top:clamp(2rem,3vw,3.5rem);border:0;padding:0}
+#research h2{margin-bottom:1.25rem}
+.studies{display:grid;gap:.95rem}
+.studies,.papers,.contact-body,.bio{min-width:0}
+details{border:1px solid var(--edge);border-radius:.85rem;background:var(--base);transition:box-shadow .22s,border-color .22s,transform .22s}
+summary{list-style:none;display:grid;grid-template-columns:5.4rem 1fr 1.45rem;gap:1.25rem;padding:1.03rem 1.3rem;align-items:center;cursor:pointer;border-radius:inherit}
+summary::-webkit-details-marker{display:none}
+.thumb{display:block;overflow:hidden;background:var(--wash);aspect-ratio:1.55;align-self:center;border-radius:.38rem}
+.thumb svg{width:100%;height:100%;display:block}
+@media(hover:hover){
+ details:not([open]):hover{box-shadow:0 5px 15px rgb(20 40 30/.065);border-color:color-mix(in srgb,var(--accent) 33%,var(--edge));transform:translateY(-2px)}
+}
+.subhead,.subline{display:block}
+.subhead,h3{font-size:clamp(1.125rem,1.45vw,1.38rem);font-weight:400;letter-spacing:-.024em;line-height:1.34}
+.subhead{-webkit-text-stroke:.013em}
+.subline,.venue,.contact-body p{color:var(--subtle);margin-top:.3rem;line-height:1.5}
+.plus{position:relative;width:1.05rem;height:1.05rem;justify-self:end;display:grid;place-items:center}
+.plus:before,.plus:after{content:'';position:absolute;width:100%;height:1.4px;background:var(--body);transition:transform .25s}
+.plus:after{transform:rotate(90deg)}
+details[open] .plus:after{transform:rotate(0)}
+.long{margin:.35rem 2.25rem 1.7rem 7.95rem;max-width:38rem}
+article+article{border-top:1px solid var(--edge);margin-top:2rem;padding-top:2rem}
+.long p+p,.bio p+p{margin-top:.9em}
+.meta{display:block;margin-top:1rem;letter-spacing:.015em;color:var(--accent)}
+article{display:grid;grid-template-columns:4rem 1fr;gap:1.4rem}
+time{font-size:.93rem;padding-top:.37rem;color:var(--accent)}
+.papers h3{font-size:clamp(1.25rem,1.53vw,1.6rem);line-height:1.44;max-width:32em}
+.papers h3 a{text-decoration-color:transparent}
+.papers p{margin-top:.68rem;font-size:1rem;line-height:1.55}
+.papers .venue{font-size:.92rem;margin-top:.2rem}
+strong{font-weight:400;color:var(--ink);text-decoration:underline;text-underline-offset:.18em;text-decoration-color:var(--subtle)}
+.bio p{font-size:clamp(1.1rem,1.34vw,1.33rem);max-width:38em;letter-spacing:-.013em}
+dl{margin-top:2rem}
+dl>div{padding-top:1.1rem}
+dt{font-size:1.1rem;letter-spacing:-.02em}
+dd{margin-top:.25rem;color:var(--subtle);line-height:1.55}
+.contact-email{gap:.8rem}
+.contact-email a{font-size:clamp(1.65rem,2.85vw,3rem);line-height:1.32;letter-spacing:-.055em;overflow-wrap:anywhere}
+#copy{display:grid;place-items:center;position:relative;width:2.75rem;height:2.75rem;flex:none}
+#copy span{position:absolute;top:100%;right:0;pointer-events:none;background:var(--ink);color:var(--base);padding:.35rem .62rem;border-radius:.26rem;font-size:.8rem;white-space:nowrap}
+#copy span:empty{display:none}
+.contact-body p{margin-top:1.25rem}
+footer{padding:2rem 0 3.5rem;border-top:1px solid var(--edge);justify-content:space-between;color:var(--subtle);font-size:.92rem}
+
+@media(max-width:1060px){
+ :root{--measure:91%}
+ .overview{grid-template-columns:32% minmax(0,1fr);gap:4%}
+ .block{grid-template-columns:36% minmax(0,1fr)}
+ .social{gap:.42rem}
+ .social a{padding:.34rem .82rem;min-width:3rem}
+ .fields{gap:.48em;font-size:.94rem}
+ summary{gap:.9rem;grid-template-columns:4rem 1fr 1.25rem;padding:1rem}
+ .long{margin:0 1rem 1.4rem}
+ .subline{font-size:.96rem}
+}
+@media(max-width:900px){
+ .social a{font-size:.94rem;padding:.28rem .68rem}
+ .block{grid-template-columns:31% minmax(0,1fr)}
+ .overview{grid-template-columns:34% minmax(0,1fr)}
+ .social{gap:.32rem}
+ .studies summary{grid-template-columns:1fr 1.2rem}
+ .thumb{display:none}
+ .fields{gap:.37em}
+ .profile p{font-size:1rem}
+ article{grid-template-columns:1fr;gap:.5rem}
+}
+@media(max-width:760px){
+ :root{--measure:88%;--header:4.25rem;--sx:2.35rem}
+ .brand{font-size:1.26rem}
+ .header-inner{gap:.5rem}
+ .menu{display:flex;flex:0 0 44px;height:44px;margin:0 0 0 auto;flex-direction:column;justify-content:center;align-items:center;gap:6px}
+ .menu i{width:22px;height:1.5px;background:currentColor;transition:transform .22s}
+ .menu[aria-expanded=true] i:first-child{transform:translateY(3.75px) rotate(45deg)}
+ .menu[aria-expanded=true] i:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+ nav{display:none;position:absolute;background:var(--base);top:100%;width:100%;margin:auto;left:0;align-items:stretch;flex-direction:column;gap:0;padding:0 0 1.2rem;border-bottom:1px solid var(--edge);box-shadow:0 14px 13px -16px var(--edge);max-height:calc(100dvh - var(--header));overflow:auto}
+ nav.open{display:flex}
+ header:has(nav.open) + .wrap{opacity:.25}
+ nav a{padding:.94rem 0;border-top:1px solid var(--edge);font-size:1.08rem}
+ .overview{display:block;padding:2rem 0 var(--sx)}
+ .profile{display:grid;grid-template-columns:34% minmax(0,1fr);column-gap:5%;align-items:center;text-align:left;padding-top:0}
+ .portrait{grid-row:1/4;width:100%;max-width:9.25rem}
+ .profile h1{margin:0;font-size:clamp(1.85rem,6.9vw,2.6rem);align-self:end}
+ .profile .role{margin-top:.2rem}
+ .institution{align-self:start;margin-top:0}
+ .social{grid-column:1/-1;gap:.7rem}
+ .social a{font-size:1rem;padding:.35rem 1rem;min-width:3.65rem}
+ .intro{margin-top:2.1rem;padding-top:2rem;border-top:1px solid var(--edge)}
+ .bio-overview p{font-size:1.03rem}
+ .fields{gap:.56em;font-size:clamp(.9rem,3.5vw,1rem)}
+ .block{grid-template-columns:1fr;gap:1.55rem}
+ .studies summary{grid-template-columns:4.5rem 1fr 1.25rem}
+ .thumb{display:block}
+ article+article{margin-top:1.55rem;padding-top:1.55rem}
+ .contact-email{gap:.25rem}
+ .contact-email a{font-size:clamp(1.18rem,6.3vw,2rem)}
+ footer{padding:1.4rem 0 2rem;gap:.5rem;flex-wrap:wrap}
+}
+@media(max-width:500px){
+ .studies summary{grid-template-columns:1fr 1rem;gap:.64rem}
+ .thumb{display:none}
+ .fields{gap:.5em;font-size:.94rem}
+ .fields .ml-long{display:none}
+ .fields .ml-short{display:inline}
+}
+@media(max-width:360px){
+ .social{gap:.45rem}
+ .social a{padding:.35rem .88rem}
+ .profile p{font-size:.93rem}
+ .profile h1{font-size:1.6rem}
+ .fields{gap:.32em;font-size:.87rem}
+}
+@media(prefers-reduced-motion:reduce){
+ :root{scroll-behavior:auto}
+ *,*:before,*:after{transition:none!important;animation:none!important}
+ .social a:hover,.social a:focus-visible,details:hover{transform:none!important}
+}
