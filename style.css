@@ -90,9 +90,10 @@ p a:is(:hover,:focus-visible),.contact-email a:is(:hover,:focus-visible){
   transform:translateY(-1px);box-shadow:0 1px 2px rgb(0 0 0/.04)
 }
 .social a:active{transform:translateY(0);box-shadow:none}
+.bio-overview{container-type:inline-size}
 .bio-overview p{font-size:clamp(1.045rem,1.35vw,1.17rem);letter-spacing:-.01em;margin-top:1rem;max-width:65ch}
 .fields{font-size:1rem;gap:.67em;letter-spacing:-.011em;color:var(--subtle);line-height:1.5;flex-wrap:wrap;margin-top:1.05rem}
-.ml-short{display:none}
+.fields>div{display:inline-flex;align-items:center;column-gap:inherit}
 .fields i{width:.18em;height:.18em;border-radius:50%;background:currentColor;flex:none}
 .block{border-top:1px solid var(--edge);display:grid;grid-template-columns:35% minmax(0,1fr);align-items:start;padding:var(--sx) 0}
 #research{display:block;margin-top:clamp(2rem,3vw,3.5rem);border:0;padding:0}
@@ -199,8 +200,6 @@ footer{padding:2rem 0 3.5rem;border-top:1px solid var(--edge);justify-content:sp
  .studies summary{grid-template-columns:1fr 1rem;gap:.64rem}
  .thumb{display:none}
  .fields{gap:.5em;font-size:.94rem}
- .fields .ml-long{display:none}
- .fields .ml-short{display:inline}
 }
 @media(max-width:360px){
  .social{gap:.45rem}
@@ -208,6 +207,10 @@ footer{padding:2rem 0 3.5rem;border-top:1px solid var(--edge);justify-content:sp
  .profile p{font-size:.93rem}
  .profile h1{font-size:1.6rem}
  .fields{gap:.32em;font-size:.87rem}
+}
+@container (max-width:34rem){
+ .fields{flex-direction:column;align-items:flex-start;row-gap:.22em}
+ .fields>i{display:none}
 }
 @media(prefers-reduced-motion:reduce){
  :root{scroll-behavior:auto}
